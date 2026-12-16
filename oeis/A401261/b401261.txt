@@ -1,0 +1,7 @@
+# A401261 (b-file synthesized from sequence entry)
+1 1
+2 4
+3 5
+4 7
+5 8
+6 10
