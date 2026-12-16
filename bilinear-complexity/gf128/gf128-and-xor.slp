@@ -1,0 +1,106 @@
+begin circuit GF128-Multiplication
+
+# GF(2^7) multiplication modulo t^7+t+1.
+# Bit i of each register is the coefficient of t^i.
+# 14 inputs, 7 outputs, 71 XOR, 21 AND.
+
+Inputs: a0:a6 b0:b6
+Outputs: c0:c6
+Internal: x1:x38 m1:m21 x39:x62 x67 x70
+GateSyntax: GateName Output Inputs
+
+begin SLP
+XOR x1 a3 a2
+XOR x2 a4 a1
+XOR x3 x2 a0
+XOR x4 x3 a3
+XOR x5 a5 a4
+XOR x6 x5 x4
+XOR x7 a6 a1
+XOR x8 x3 a6
+XOR x9 x1 a1
+XOR x10 x9 x3
+XOR x11 x9 x6
+XOR x12 x9 x5
+XOR x13 x12 x7
+XOR x14 x13 a4
+XOR x15 x13 a3
+XOR x16 x15 x2
+XOR x17 x16 a6
+XOR x18 x17 x13
+XOR x19 x16 x10
+XOR x20 b1 b0
+XOR x21 b3 b0
+XOR x22 b5 b3
+XOR x23 x22 b2
+XOR x24 b6 b1
+XOR x25 x22 b6
+XOR x26 x23 b6
+XOR x27 x26 x20
+XOR x28 x27 x22
+XOR x29 x27 b5
+XOR x30 x27 b4
+XOR x31 x30 b3
+XOR x32 x31 b2
+XOR x33 x32 x27
+XOR x34 x32 x21
+XOR x35 x30 b1
+XOR x36 x35 x23
+XOR x37 x36 b3
+XOR x38 x35 b5
+AND m1 a0 x24
+AND m2 x11 x23
+AND m3 x15 x31
+AND m4 x8 x38
+AND m5 x16 x29
+AND m6 x7 x21
+AND m7 x2 x22
+AND m8 x3 b4
+AND m9 x17 x32
+AND m10 x14 x34
+AND m11 x13 x20
+AND m12 x4 x25
+AND m13 x12 x33
+AND m14 x18 b6
+AND m15 x1 b0
+AND m16 x10 x26
+AND m17 x6 x35
+AND m18 x19 x37
+AND m19 a5 x28
+AND m20 a2 x30
+AND m21 x5 x36
+XOR x39 m11 m10
+XOR x40 x39 m14
+XOR x41 x40 m6
+XOR x42 m13 m6
+XOR x43 m2 x42
+XOR x44 m9 m14
+XOR x45 x44 x43
+XOR x46 m5 m16
+XOR x47 x46 x45
+XOR x48 m3 x47
+XOR x49 m18 m16
+XOR x50 x41 x48
+XOR x51 x50 x49
+XOR x52 m15 x48
+XOR x53 m17 x51
+XOR x54 m12 x42
+XOR x55 x54 x53
+XOR x56 m21 x53
+XOR x57 m4 x51
+XOR x58 m7 x47
+XOR x59 m8 x55
+XOR x60 x59 x57
+XOR x61 x60 x58
+XOR x62 x43 x49
+XOR x67 m10 x56
+XOR x70 m20 x41
+XOR c0 x62 x61
+XOR c1 m1 x58
+XOR c2 x45 x57
+XOR c3 m19 x56
+XOR c4 x67 x61
+XOR c5 x52 x55
+XOR c6 x70 x52
+end SLP
+end circuit
