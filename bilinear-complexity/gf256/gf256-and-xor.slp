@@ -1,0 +1,121 @@
+begin circuit GF256-Multiplication
+
+# GF(2^8) multiplication modulo t^8+t^4+t^3+t+1.
+# Bit i of each register is the coefficient of t^i.
+# 16 inputs, 8 outputs, 83 XOR, 24 AND.
+
+Inputs: a0:a7 b0:b7
+Outputs: c0:c7
+Internal: x1:x45 m1:m24 x46:x75
+GateSyntax: GateName Output Inputs
+
+begin SLP
+XOR x1 a2 a0
+XOR x2 a5 a0
+XOR x3 x2 a4
+XOR x4 x3 a3
+XOR x5 a6 a1
+XOR x6 x1 a6
+XOR x7 x2 a7
+XOR x8 x5 a7
+XOR x9 x8 x1
+XOR x10 x7 x6
+XOR x11 x10 a2
+XOR x12 x11 x4
+XOR x13 x11 a4
+XOR x14 x13 a1
+XOR x15 x12 x2
+XOR x16 x15 a6
+XOR x17 a3 a1
+XOR x18 x17 a7
+XOR x19 x17 x8
+XOR x20 x4 x1
+XOR x21 x20 a1
+XOR x22 x21 x16
+XOR x23 x20 x7
+XOR x24 x23 x14
+XOR x25 b2 b1
+XOR x26 b4 b2
+XOR x27 x25 b6
+XOR x28 x27 b4
+XOR x29 b6 b5
+XOR x30 x29 b2
+XOR x31 b7 b2
+XOR x32 b7 b3
+XOR x33 b7 b4
+XOR x34 x32 b4
+XOR x35 x34 b1
+XOR x36 x35 b7
+XOR x37 x36 x28
+XOR x38 x35 b0
+XOR x39 x38 b3
+XOR x40 x39 x25
+XOR x41 x40 b5
+XOR x42 x41 b7
+XOR x43 x42 x34
+XOR x44 x32 x30
+XOR x45 x39 x29
+AND m1 x4 b6
+AND m2 x21 x44
+AND m3 x18 x34
+AND m4 x23 x33
+AND m5 x10 x28
+AND m6 x11 x29
+AND m7 x15 x41
+AND m8 a3 x27
+AND m9 x2 x40
+AND m10 x9 b0
+AND m11 x13 x45
+AND m12 x3 x25
+AND m13 x24 x31
+AND m14 x14 x26
+AND m15 x8 x35
+AND m16 x7 x36
+AND m17 x19 x43
+AND m18 x16 x30
+AND m19 x22 x32
+AND m20 x1 x38
+AND m21 x6 x37
+AND m22 x5 x42
+AND m23 x12 b5
+AND m24 a4 x39
+XOR x46 m17 m3
+XOR x47 m7 x46
+XOR x48 m19 m18
+XOR x49 m6 x47
+XOR x50 x49 x48
+XOR x51 x48 m14
+XOR x52 x51 m13
+XOR x53 m5 m16
+XOR x54 m20 x53
+XOR x55 m10 x54
+XOR x56 m22 m3
+XOR x57 x56 x55
+XOR x58 m12 x47
+XOR x59 m21 m16
+XOR x60 m11 m6
+XOR x61 x60 x58
+XOR x62 m4 x61
+XOR x63 m1 x58
+XOR x64 x63 x59
+XOR x65 x64 m24
+XOR x66 m9 x65
+XOR c0 x52 x66
+XOR x67 x52 x55
+XOR c1 x67 x61
+XOR x68 m15 x54
+XOR c2 x68 x66
+XOR x69 x46 m13
+XOR x70 x69 x53
+XOR c3 x70 x62
+XOR x71 m8 x50
+XOR c4 x71 x65
+XOR x72 m23 x50
+XOR c5 x72 m24
+XOR x73 m14 x57
+XOR x74 x73 x59
+XOR c6 x74 x62
+XOR x75 m2 m18
+XOR c7 x75 x57
+end SLP
+end circuit
